@@ -1066,7 +1066,7 @@ var LEGS = [
     plan: [
       ["Mattina", "Partenza da Berna", "Congelatore spento 24 h prima, sdraiato nel bagagliaio"],
       ["Mattina", "Consegna da Vegiboss AG", "Herdernstrasse 71, Zurigo · ≈ 1 h 25 · consegna del congelatore", "Vegiboss AG, Herdernstrasse 71, 8004 Zürich"],
-      ["Mattina", "Da Vegiboss, se ci lasciano", "Piano B: P+Rail Tiefenbrunnen, Bellerivestrasse 261 · CHF 15 al giorno · app SBB Mobile", "Bellerivestrasse 261, 8008 Zürich"],
+      ["Mattina", "Parcheggio in zona blu", "Giornaliera CHF 15"],
       ["Pomeriggio", "Giornata a Zurigo", "Proposta: il NONAM"],
       ["Sera", "Rientro a Berna", "≈ 1 h 25 · uscita 12 Bern-Ostring", "%%BE_Q%%"]
     ], extra: ["nonam", "vegan-zh"] },
@@ -1208,8 +1208,6 @@ var NAV = {
          q: "%%BE_Q%%", llKey: "BE", r: 350 } ],
   2: [ { name: "Vegiboss AG", where: "Herdernstrasse 71, Zurigo", note: "Consegna del congelatore",
          q: "Vegiboss AG, Herdernstrasse 71, 8004 Zürich", ll: [47.386, 8.509], r: 450 },
-       { name: "NONAM", where: "Seefeldstrasse 317, Zurigo", note: "Se da Vegiboss non si può lasciare l'auto: P+Rail Tiefenbrunnen, Bellerivestrasse 261",
-         q: "NONAM, Seefeldstrasse 317, 8008 Zürich", ll: [47.352, 8.559], r: 500 },
        { name: "%%BE_NOME%%", where: "%%BE_IND%%", note: "Rientro · uscita 12 Bern-Ostring",
          q: "%%BE_Q%%", llKey: "BE", r: 350 } ],
   3: [ { name: "%%ETOY_COSA%%", where: "%%ETOY_IND%%", note: "%%ETOY_NOTA%%",
@@ -1267,7 +1265,7 @@ var RACCHETTE = [
 ];
 
 /* Budget: le cifre si modificano nello scontrino e restano salvate su questo telefono. */
-var BUDGET_DEF = { sion: 180, berna: 0, cibo: 150, litri: 68, prezzo: 1.94, furka: 33, bus: 32, extra: 200 };
+var BUDGET_DEF = { sion: 180, berna: 0, cibo: 150, litri: 68, prezzo: 1.94, furka: 33, bus: 32, park: 15, extra: 200 };
 /* Prezzo della benzina: media svizzera TCS (Bleifrei 95), in benzina.json, aggiornato ogni 2 giorni da GitHub.
    Si usa da solo finché non lo cambi a mano nello scontrino. */
 var tcs = null;
@@ -1294,7 +1292,7 @@ function loadTcs() {
 function saveBudget() { try { localStorage.setItem("rta-budget", JSON.stringify(budget)); } catch (e) {} }
 function budgetLines() {
   var b = budget;
-  return { alloggio: b.sion + b.berna, cibo: b.cibo, benzina: b.litri * b.prezzo, trasporti: b.furka + b.bus, extra: b.extra };
+  return { alloggio: b.sion + b.berna, cibo: b.cibo, benzina: b.litri * b.prezzo, trasporti: b.furka + b.bus + b.park, extra: b.extra };
 }
 function budgetTotal() { var l = budgetLines(); return l.alloggio + l.cibo + l.benzina + l.trasporti + l.extra; }
 function chf(v) { return (Math.round(v * 100) / 100).toFixed(2); }
@@ -1306,7 +1304,6 @@ var RUBRICA = [
   ["BE", "Negozi", "Shoppyland", "Industriestrasse 10, Urtenen-Schönbühl", "mar 8.12 · 9–20 · spesa alla Migros", "Shoppyland, Industriestrasse 10, 3322 Urtenen-Schönbühl"],
   ["BE", "Sauna", "Sauna Lorrainebad", "Uferweg 70, Berna", "gio 10.12 sera · fino alle 21:30 · CHF 25 a testa, senza prenotazione · poi tuffo nell'Aare", "Lorrainebad, Uferweg 70, 3013 Bern"],
   ["ZH", "Consegna", "Vegiboss AG", "Herdernstrasse 71, Zurigo", "mer 9.12 · consegna del congelatore", "Vegiboss AG, Herdernstrasse 71, 8004 Zürich"],
-  ["ZH", "Parcheggio", "P+Rail Tiefenbrunnen", "Bellerivestrasse 261, Zurigo", "piano B · CHF 15 al giorno · app SBB Mobile", "Bellerivestrasse 261, 8008 Zürich"],
   ["ZH", "Museo", "NONAM", "Seefeldstrasse 317, Zurigo", "mar–sab 13–17 · dom 10–17 · CHF 17", "NONAM, Seefeldstrasse 317, 8008 Zürich"],
   ["VS", "Alloggi", "%%VS_NOME%%", "%%VS_IND%%", "ven 11 → dom 13.12 · 2 notti · CHF 180.–", "%%VS_Q%%"],
   ["VS", "Negozi", "Landi", "Route du Léman 12, Saxon", "ven 11.12 · lun–ven 8:30–18:30", "LANDI, Route du Léman 12, 1907 Saxon"],
@@ -2054,7 +2051,7 @@ function viewBudget() {
     '<div class="r-row"><b>ALLOGGIO</b><span class="v" id="b-alloggio"></span><small>Sion ' + numIn("sion", "Alloggio a Sion in franchi") + ' · Berna ' + numIn("berna", "Alloggio a Berna in franchi") + '</small></div>' +
     '<div class="r-row"><b>CIBO</b><span class="v">' + numIn("cibo", "Cibo in franchi") + '</span><small>stima per il viaggio</small></div>' +
     '<div class="r-row"><b>BENZINA</b><span class="v" id="b-benzina"></span><small>' + numIn("litri", "Litri di benzina") + ' l × CHF ' + numIn("prezzo", "Prezzo al litro") + '</small></div>' +
-    '<div class="r-row"><b>TRASPORTI</b><span class="v" id="b-trasporti"></span><small>Furka ' + numIn("furka", "Treno-auto Furka in franchi") + ' · bus Evolène ' + numIn("bus", "Bus Evolène in franchi") + '</small></div>' +
+    '<div class="r-row"><b>TRASPORTI</b><span class="v" id="b-trasporti"></span><small>Furka ' + numIn("furka", "Treno-auto Furka in franchi") + ' · bus Evolène ' + numIn("bus", "Bus Evolène in franchi") + ' · zona blu ZH ' + numIn("park", "Giornaliera zona blu a Zurigo in franchi") + '</small></div>' +
     '<div class="r-row"><b>EXTRA</b><span class="v">' + numIn("extra", "Extra in franchi") + '</span><small>stima per il viaggio</small></div>' +
     '<hr class="d"><div class="r-tot"><span>TOTALE</span><span class="v" id="b-tot"></span></div>' +
     '<div class="r-small"><span>A PERSONA (÷ 2)</span><span id="b-pp"></span></div>' +
@@ -2066,7 +2063,7 @@ function viewBudget() {
 }
 /* Budget condiviso: budget.json nel repo privato. Ogni modifica parte dopo 1,5 s; ogni 20 s
    (e quando riapri l'app) si scaricano le modifiche dell'altro telefono. Senza rete restano in coda. */
-var BKEYS = ["sion", "berna", "cibo", "litri", "prezzo", "furka", "bus", "extra", "manPrezzo"];
+var BKEYS = ["sion", "berna", "cibo", "litri", "prezzo", "furka", "bus", "park", "extra", "manPrezzo"];
 var bsync = { sha: null, dirty: {}, status: "", at: null, busy: false, again: false, tm: null };
 try { bsync.dirty = JSON.parse(localStorage.getItem("rta-bdirty") || "{}"); } catch (e) {}
 function saveDirty() { try { localStorage.setItem("rta-bdirty", JSON.stringify(bsync.dirty)); } catch (e) {} }
