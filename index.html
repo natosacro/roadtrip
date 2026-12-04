@@ -838,6 +838,17 @@ svg.zoomed .m-minor { opacity: 1; }
 .pump-btns .go { margin-top: 0; }
 .nb-e a.site { font-size: .95rem; border-bottom-style: dotted; }
 
+/* ---------- Mappa Etzelpark ---------- */
+.etz-pin { cursor: pointer; }
+.etz-pin { transition: transform .15s; transform-box: fill-box; transform-origin: 50% 100%; }
+.etz-pin.sel { transform: scale(1.2); }
+.etz-pin.sel .pinb { fill: #C0362C; }
+#etz-card[hidden] { display: none; }
+#etz-info > .pump-st:first-child { border-top: 0; padding-top: 0; }
+.etz-pin:focus { outline: none; }
+.chip.etz-chip { padding: 6px 14px; cursor: pointer; }
+.chip.etz-chip.sel { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+
 /* ---------- Strade e cantoni ---------- */
 .roadgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
 .roadbtn {
@@ -1367,9 +1378,9 @@ function loadPrivate() {
    Prezzi E0 95 in etzel.json, aggiornati ogni 2 giorni da GitHub insieme a quello del TCS. */
 var ETZEL_SITO = "https://etzelparkbenzin.ch/standorte/";
 var ETZEL = [
-  { id: "bellinzona", kt: "TI", name: "Etzelpark Bellinzona", addr: "Via Franco Zorzi 40, Bellinzona", ll: "46.18224,9.01296", legs: [1, 6] },
-  { id: "ostermundigen", kt: "BE", name: "Etzelpark Ostermundigen", addr: "Schermenweg 151, Ostermundigen", ll: "46.96003,7.47992", legs: [1, 2, 3, 4] },
-  { id: "dintikon", kt: "AG", name: "Etzelpark Dintikon", addr: "Parallelstrasse 1, Dintikon", ll: "47.37116,8.23079", legs: [2] }
+  { id: "bellinzona", kt: "TI", name: "Etzelpark Bellinzona", addr: "Via Franco Zorzi 40, Bellinzona", ll: "46.18224,9.01296", legs: [1, 6], pos: [604, 627] },
+  { id: "ostermundigen", kt: "BE", name: "Etzelpark Ostermundigen", addr: "Schermenweg 151, Ostermundigen", ll: "46.96003,7.47992", legs: [1, 2, 3, 4], pos: [297, 397] },
+  { id: "dintikon", kt: "AG", name: "Etzelpark Dintikon", addr: "Parallelstrasse 1, Dintikon", ll: "47.37116,8.23079", legs: [2], pos: [441, 283] }
 ];
 var etzelPrezzi = {};
 try { etzelPrezzi = JSON.parse(localStorage.getItem("rta-etzel") || "{}"); } catch (e) {}
@@ -1537,6 +1548,7 @@ function sign(tab, title, right) {
 }
 
 var ICON = {
+  pompa: '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M7 7h5v4H7zM15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>',
   rubrica: '<svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M3.5 7H8M3.5 12H8M3.5 17H8M10 8h6M10 11h4"/></svg>',
   casetta: '<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/><path d="M7 12h0M10 12h0M14 12h0M17 12h0" stroke-width="2.6"/></svg>',
   posate: '<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>',
@@ -1573,7 +1585,7 @@ var MINOR = [["bellinzona", "Bellinzona", 612, 622, "start"], ["andermatt", "And
              ["briga", "Briga", 395, 604, "middle"], ["oberwald", "Oberwald", 462, 542, "end"], ["realp", "Realp", 497, 524, "start"], ["losanna", "Losanna", 122, 556, "middle"]];
 var BASE = { x: 40, y: 240, w: 612, h: 452 };
 
-function mapSvg() {
+function mapSvg(etz) {
   var s = '<svg id="map" viewBox="' + [BASE.x, BASE.y, BASE.w, BASE.h].join(" ") + '" role="img" aria-label="Mappa delle sei leg del viaggio">';
   s += '<rect class="m-paper" x="-600" y="-600" width="2400" height="2400"/>';
   s += '<rect class="m-frame" x="' + (BASE.x + 8) + '" y="' + (BASE.y + 8) + '" width="' + (BASE.w - 16) + '" height="' + (BASE.h - 16) + '" rx="6"/>';
@@ -1586,7 +1598,7 @@ function mapSvg() {
       cas += '<polyline class="m-case" points="' + p[1] + '"/>';
       main += '<polyline class="m-route ' + p[0] + '" points="' + p[1] + '"/>';
     });
-    s += '<g class="leg-g" data-leg="' + n + '">' + hit + cas + main + '</g>';
+    s += etz ? '<g>' + cas + main + '</g>' : '<g class="leg-g" data-leg="' + n + '">' + hit + cas + main + '</g>';
   });
   // cartello treno-auto
   s += '<g transform="translate(436 468)"><rect width="34" height="20" rx="2" fill="#1F4E8C" stroke="#fff" stroke-width="1.5"/>' +
@@ -1596,9 +1608,19 @@ function mapSvg() {
   MINOR.forEach(function (m) { s += '<text class="m-minor" x="' + m[2] + '" y="' + m[3] + '" text-anchor="' + m[4] + '">' + m[1] + '</text>'; });
   MAIN.forEach(function (m) { var c = CITY[m[0]]; s += '<circle class="m-dot" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (m[0] === "evolene" || m[0] === "etoy" ? 4 : 6) + '"/>'; });
   MAIN.forEach(function (m) { s += '<text class="m-label" x="' + m[2] + '" y="' + m[3] + '" text-anchor="' + m[4] + '"' + (m[0] === "evolene" || m[0] === "etoy" ? ' style="font-size:14px"' : '') + '>' + m[1] + '</text>'; });
-  Object.keys(BADGE).forEach(function (n) {
+  if (!etz) Object.keys(BADGE).forEach(function (n) {
     var b = BADGE[n];
     s += '<g class="leg-g m-badge" data-leg="' + n + '"><circle cx="' + b[0] + '" cy="' + b[1] + '" r="13.5"/><text x="' + b[0] + '" y="' + (b[1] + 1) + '">' + n + '</text></g>';
+  });
+  // stazioni Etzelpark: segnaposto con la pompa
+  if (etz) ETZEL.forEach(function (e) {
+    var x = e.pos[0], y = e.pos[1];
+    s += '<g class="etz-pin" data-etz="' + e.id + '" role="button" tabindex="0" aria-label="' + e.name + '">' +
+      '<circle cx="' + x + '" cy="' + (y - 22) + '" r="22" fill="transparent"/>' +
+      '<path d="M' + x + ' ' + y + 'C' + (x - 4) + ' ' + (y - 9) + ' ' + (x - 13) + ' ' + (y - 13) + ' ' + (x - 13) + ' ' + (y - 24) + 'A13 13 0 1 1 ' + (x + 13) + ' ' + (y - 24) + 'C' + (x + 13) + ' ' + (y - 13) + ' ' + (x + 4) + ' ' + (y - 9) + ' ' + x + ' ' + y + 'Z" class="pinb" fill="#E8540F" stroke="#7A2A08" stroke-width="2"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 24) + '" r="9" fill="#FFF6E0"/>' +
+      '<rect x="' + (x - 5) + '" y="' + (y - 30) + '" width="7" height="11" rx="1.2" fill="#C0362C"/><rect x="' + (x - 3.6) + '" y="' + (y - 28.6) + '" width="4.2" height="3" fill="#FFF6E0"/>' +
+      '<path d="M' + (x + 2) + ' ' + (y - 27) + 'h2.2v6.5h1.8" fill="none" stroke="#C0362C" stroke-width="1.4"/></g>';
   });
   // bussola e scala
   s += '<g transform="translate(70 272)"><circle r="15" fill="var(--card)" stroke="var(--mappa-ink)" stroke-width="1.2"/><path d="M0 -11 4 0 0 11 -4 0Z" fill="var(--mappa-ink)"/><path d="M0 -11 4 0 -4 0Z" fill="#C0362C"/>' +
@@ -1765,7 +1787,7 @@ function viewMappa(sel) {
     '<div class="legend"><span><i></i>In auto</span><span><i class="t"></i>Treno-auto</span><span><i class="b"></i>Bus</span></div>';
 }
 
-function initMap(sel) {
+function initMap(sel, onPin) {
   var svg = document.getElementById("map");
   if (!svg) return;
   if (sel) {
@@ -1800,7 +1822,9 @@ function initMap(sel) {
   document.getElementById("zreset").onclick = function () { vb = { x: BASE.x, y: BASE.y, w: BASE.w, h: BASE.h }; apply(); };
 
   function goLeg(target) {
-    var g = target && target.closest && target.closest(".leg-g");
+    var pin = onPin && target && target.closest && target.closest(".etz-pin");
+    if (pin) { onPin(pin.getAttribute("data-etz")); return; }
+    var g = target && target.closest && target.closest(".leg-g[data-leg]");
     if (g) location.hash = "leg-" + g.getAttribute("data-leg");
   }
 
@@ -1968,9 +1992,36 @@ function viewLeg(n) {
 /* =====================================================================
    VISTA 3 · GUIDA
    ===================================================================== */
+function etzCard(id) {
+  var e = ETZEL.filter(function (x) { return x.id === id; })[0];
+  if (!e) return "";
+  var pr = etzelPrezzo(e.id);
+  return '<div class="pump-st"><b>' + esc(e.name) + '</b><span>' + esc(e.addr) + ' · 24/7' + (pr ? ' · ' + esc(pr) : '') + '</span>' +
+    '<span class="pump-btns"><a class="go" ' + ext(mapsUrl(e.ll, "dir")) + '>Maps ↗</a><a class="go pin" ' + ext(ETZEL_SITO + e.id) + '>Sito ↗</a></span></div>';
+}
+function viewEtzel() {
+  return '<a class="back" href="#guida">‹ Guida</a>' + sign("", "Etzelpark") +
+    '<div class="mapbox">' + mapSvg(true) +
+      '<div class="map-ctrl"><button type="button" id="zin" aria-label="Ingrandisci">+</button><button type="button" id="zout" aria-label="Riduci">−</button><button type="button" id="zreset" aria-label="Rimetti a posto la mappa">⟲</button></div></div>' +
+    '<div class="chips">' + ETZEL.map(function (e) { return '<button type="button" class="chip etz-chip" data-etz="' + e.id + '">' + esc(e.name.replace("Etzelpark ", "")) + '</button>'; }).join("") + '</div>' +
+    '<section class="pump-note" id="etz-card" hidden>' + PUMP_SVG + '<div class="pump-t" id="etz-info"></div></section>';
+}
+function selectEtz(id) {
+  document.querySelectorAll(".etz-pin, .etz-chip").forEach(function (el) { el.classList.toggle("sel", el.getAttribute("data-etz") === id); });
+  var card = document.getElementById("etz-card");
+  document.getElementById("etz-info").innerHTML = P(etzCard(id));
+  card.hidden = false;
+}
+function initEtzel() {
+  initMap(null, selectEtz);
+  document.querySelectorAll(".etz-chip").forEach(function (b) { b.addEventListener("click", function () { selectEtz(b.getAttribute("data-etz")); }); });
+  document.querySelectorAll(".etz-pin").forEach(function (g) { g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectEtz(g.getAttribute("data-etz")); } }); });
+}
+
 function viewGuida() {
   var tiles = [
     ["#rubrica", ICON.rubrica, "Rubrica", ""],
+    ["#guida-etzel", ICON.pompa, "Etzelpark", ETZEL.length + " stazioni sul percorso"],
     ["#guida-mercatini", ICON.casetta, "Mercatini di Natale", "Berna, Zurigo e Sion · 9 mercatini"],
     ["#guida-vegano", ICON.posate, "Mangiare vegano", "Zurigo e Sion · 8 posti"],
     ["#guida-racchette", ICON.racchetta, "Racchette in Val d'Hérens", "4 sentieri da Evolène"],
@@ -2928,6 +2979,7 @@ function render() {
   else if (h === "guida") html = viewGuida();
   else if (h === "guida-mercatini") { html = viewMercatini(); init = initMercatini; }
   else if (h === "guida-vegano") html = viewVegano();
+  else if (h === "guida-etzel") { html = viewEtzel(); init = initEtzel; }
   else if (h === "guida-racchette") html = viewRacchette();
   else if (h === "guida-budget") { html = viewBudget(); init = initBudget; }
   else if (h === "rubrica") { html = viewRubrica(); init = initRubrica; tab = "guida"; }
