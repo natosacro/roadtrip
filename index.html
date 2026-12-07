@@ -1077,8 +1077,10 @@ var LEGS = [
     plan: [
       ["Mattina", "Partenza da Berna", "Congelatore spento 24 h prima, sdraiato nel bagagliaio"],
       ["Mattina", "Consegna da Vegiboss AG", "Herdernstrasse 71, Zurigo · ≈ 1 h 25 · consegna del congelatore", "Vegiboss AG, Herdernstrasse 71, 8004 Zürich"],
-      ["Mattina", "Parcheggio in zona blu", "Giornaliera CHF 15"],
-      ["Pomeriggio", "Giornata a Zurigo", "Proposta: il NONAM"],
+      ["Mattina", "Parcheggio P+Rail Tiefenbrunnen", "Bellerivestrasse 261 · CHF 15 al giorno · app SBB Mobile", "Bellerivestrasse 261, 8008 Zürich"],
+      ["Pomeriggio", "NONAM", "Seefeldstrasse 317 · a piedi da Tiefenbrunnen · 13–17 · CHF 17 a testa"],
+      ["Sera", "Mercatini in centro", "S6/S16 Tiefenbrunnen → Stadelhofen · a piedi: Bellevue · Niederdorf · Münsterhof · Werdmühleplatz · stazione centrale"],
+      ["Sera", "Ritorno a Tiefenbrunnen", "S6/S16 dalla stazione centrale (≈ 8 min) o a piedi lungo il lago da Bellevue (≈ 40 min)"],
       ["Sera", "Rientro a Berna", "≈ 1 h 25 · uscita 12 Bern-Ostring", "%%BE_Q%%"]
     ], extra: ["nonam", "vegan-zh"] },
   { n: 3, day: "GIO", date: "10.12", iso: "2026-12-10",
@@ -1219,6 +1221,8 @@ var NAV = {
          q: "%%BE_Q%%", llKey: "BE", r: 350 } ],
   2: [ { name: "Vegiboss AG", where: "Herdernstrasse 71, Zurigo", note: "Consegna del congelatore",
          q: "Vegiboss AG, Herdernstrasse 71, 8004 Zürich", ll: [47.386, 8.509], r: 450 },
+       { name: "P+Rail Tiefenbrunnen", where: "Bellerivestrasse 261, Zurigo", note: "CHF 15 al giorno · app SBB Mobile",
+         q: "Bellerivestrasse 261, 8008 Zürich", ll: [47.3505, 8.5605], r: 400 },
        { name: "%%BE_NOME%%", where: "%%BE_IND%%", note: "Rientro · uscita 12 Bern-Ostring",
          q: "%%BE_Q%%", llKey: "BE", r: 350 } ],
   3: [ { name: "%%ETOY_COSA%%", where: "%%ETOY_IND%%", note: "%%ETOY_NOTA%%",
@@ -1247,9 +1251,9 @@ var MERCATINI = [
     ["Sternenmarkt", "Kleine Schanze · lun–sab 11–22 · si paga solo con carta", "Kleine Schanze, 3011 Bern"] ] },
   { city: "Zurigo", color: "#1F5BB5", accent: "#FFFFFF", when: "il nostro giorno: mer 9.12", items: [
     ["Bellevue Noël", "Sechseläutenplatz · 11–22", "Sechseläutenplatz, 8001 Zürich"],
+    ["Weihnachtsmarkt Dörfli", "Niederdorf · 11–21", "Niederdorfstrasse, 8001 Zürich"],
     ["Münsterhof", "davanti al Fraumünster · 11–21:30", "Münsterhof, 8001 Zürich"],
     ["Singing Christmas Tree", "Werdmühleplatz · 16–21", "Werdmühleplatz, 8001 Zürich"],
-    ["Weihnachtsmarkt Dörfli", "Niederdorf · 11–21", "Niederdorfstrasse, 8001 Zürich"],
     ["Polarzauber", "nella stazione centrale · 11–21", "Zürich Hauptbahnhof"] ] },
   { city: "Sion VS", color: "#5A3A26", accent: "#F3E9D6", when: "le nostre serate: ven 11 e sab 12.12", items: [
     ["Marché de Noël", "Place du Midi ed Espace des Remparts · ven 14–21 · sab 11–21", "Place du Midi, 1950 Sion"] ] }
@@ -1257,7 +1261,7 @@ var MERCATINI = [
 
 var VEGAN = [
   { city: "Zurigo", items: [
-    ["Hikari", "Weststrasse 70 · giapponese vegano", "Hikari, Weststrasse 70, 8003 Zürich"],
+    ["Hikari", "Weststrasse 70 · giapponese vegano · mer 12–14:30, 18–22:30", "Hikari, Weststrasse 70, 8003 Zürich"],
     ["Phở Na Vegi", "Quellenstrasse 49 · tutto vegano", "Pho Na Vegi, Quellenstrasse 49, 8005 Zürich"],
     ["Hiltl", "Sihlstrasse 28 · 90 % vegano", "Hiltl, Sihlstrasse 28, 8001 Zürich"],
     ["Vegitat", "Langstrasse 192 · tutto vegano", "Vegitat, Langstrasse 192, 8005 Zürich"],
@@ -1316,6 +1320,7 @@ var RUBRICA = [
   ["BE", "Negozi", "Shoppyland", "Industriestrasse 10, Urtenen-Schönbühl", "mar 8.12 · 9–20 · spesa alla Migros", "Shoppyland, Industriestrasse 10, 3322 Urtenen-Schönbühl"],
   ["BE", "Sauna", "Sauna Lorrainebad", "Uferweg 70, Berna", "gio 10.12 sera · fino alle 21:30 · CHF 25 a testa, senza prenotazione · poi tuffo nell'Aare", "Lorrainebad, Uferweg 70, 3013 Bern"],
   ["ZH", "Consegna", "Vegiboss AG", "Herdernstrasse 71, Zurigo", "mer 9.12 · consegna del congelatore", "Vegiboss AG, Herdernstrasse 71, 8004 Zürich"],
+  ["ZH", "Parcheggio", "P+Rail Tiefenbrunnen", "Bellerivestrasse 261, Zurigo", "mer 9.12 · CHF 15 al giorno · app SBB Mobile", "Bellerivestrasse 261, 8008 Zürich"],
   ["ZH", "Museo", "NONAM", "Seefeldstrasse 317, Zurigo", "mar–sab 13–17 · dom 10–17 · CHF 17", "NONAM, Seefeldstrasse 317, 8008 Zürich"],
   ["VS", "Alloggi", "%%VS_NOME%%", "%%VS_IND%%", "ven 11 → dom 13.12 · 2 notti · CHF 180.–", "%%VS_Q%%"],
   ["VS", "Negozi", "Landi", "Route du Léman 12, Saxon", "ven 11.12 · lun–ven 8:30–18:30", "LANDI, Route du Léman 12, 1907 Saxon"],
@@ -2103,7 +2108,7 @@ function viewBudget() {
     '<div class="r-row"><b>ALLOGGIO</b><span class="v" id="b-alloggio"></span><small>Sion ' + numIn("sion", "Alloggio a Sion in franchi") + ' · Berna ' + numIn("berna", "Alloggio a Berna in franchi") + '</small></div>' +
     '<div class="r-row"><b>CIBO</b><span class="v">' + numIn("cibo", "Cibo in franchi") + '</span><small>stima per il viaggio</small></div>' +
     '<div class="r-row"><b>BENZINA</b><span class="v" id="b-benzina"></span><small>' + numIn("litri", "Litri di benzina") + ' l × CHF ' + numIn("prezzo", "Prezzo al litro") + '</small></div>' +
-    '<div class="r-row"><b>TRASPORTI</b><span class="v" id="b-trasporti"></span><small>Furka ' + numIn("furka", "Treno-auto Furka in franchi") + ' · bus Evolène ' + numIn("bus", "Bus Evolène in franchi") + ' · zona blu ZH ' + numIn("park", "Giornaliera zona blu a Zurigo in franchi") + '</small></div>' +
+    '<div class="r-row"><b>TRASPORTI</b><span class="v" id="b-trasporti"></span><small>Furka ' + numIn("furka", "Treno-auto Furka in franchi") + ' · bus Evolène ' + numIn("bus", "Bus Evolène in franchi") + ' · parcheggio ZH ' + numIn("park", "Parcheggio a Zurigo in franchi") + '</small></div>' +
     '<div class="r-row"><b>EXTRA</b><span class="v">' + numIn("extra", "Extra in franchi") + '</span><small>stima per il viaggio</small></div>' +
     '<hr class="d"><div class="r-tot"><span>TOTALE</span><span class="v" id="b-tot"></span></div>' +
     '<div class="r-small"><span>A PERSONA (÷ 2)</span><span id="b-pp"></span></div>' +
