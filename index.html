@@ -1066,7 +1066,7 @@ var LEGS = [
       ["Mattina", "Agrola TopShop", "Bodenhof 5, Lucerna (Littau) · 6/7–21, aperto tutto l'anno · pieno e caffè", "Agrola TopShop, Bodenhof 5, 6014 Luzern"],
       ["Mattina", "Strada principale 10", "Entlebuch, Biosfera UNESCO, fino a Worb BE (≈ 1 h 45)"],
       ["Pranzo", "Pranzo sur le pouce", ""],
-      ["Pomeriggio", "Shoppyland", "Industriestrasse 10, Urtenen-Schönbühl BE · 9–20 · spesa alla Migros", "Shoppyland, Industriestrasse 10, 3322 Urtenen-Schönbühl"],
+      ["Pomeriggio", "Shoppyland", "Industriestrasse 10, Urtenen-Schönbühl BE · 9–20 · spesa alla Migros", "47.0169841,7.4924084", ["Entlebuch", "46.9307374,7.5258255"]],
       ["Sera", "%%BE_NOME_L%%", "%%BE_IND%% · uscita 12 Bern-Ostring · 3 notti · CHF 0.–", "%%BE_Q%%"]
     ] },
   { n: 2, day: "MER", date: "9.12", iso: "2026-12-09",
@@ -1215,8 +1215,8 @@ function bySlug(sl) { for (var i = 0; i < ROADS.length; i++) if (slug(ROADS[i].c
 var NAV = {
   1: [ { name: "Agrola TopShop", where: "Bodenhof 5, Lucerna (Littau)", note: "Pieno e caffè · A13 e A2 per il Gottardo",
          q: "Agrola TopShop, Bodenhof 5, 6014 Luzern", ll: [47.052, 8.262], r: 1500 },
-       { name: "Shoppyland", where: "Industriestrasse 10, Urtenen-Schönbühl BE", note: "Via Entlebuch e Worb sulla strada 10, poi autostrada · spesa alla Migros",
-         q: "Shoppyland, Industriestrasse 10, 3322 Urtenen-Schönbühl", via: ["Entlebuch", "Worb"], ll: [47.004, 7.498], r: 900 },
+       { name: "Shoppyland", where: "Industriestrasse 10, Urtenen-Schönbühl BE", note: "Strada 10 via Entlebuch e Worb, poi autostrada · spesa alla Migros",
+         q: "47.0169841,7.4924084", via: ["Entlebuch", "46.9307374,7.5258255"], ll: [47.017, 7.4924], r: 900 },
        { name: "%%BE_NOME%%", where: "%%BE_IND%%", note: "Uscita 12 Bern-Ostring · 3 notti",
          q: "%%BE_Q%%", llKey: "BE", r: 350 } ],
   2: [ { name: "Vegiboss AG", where: "Herdernstrasse 71, Zurigo", note: "Consegna del congelatore",
@@ -1972,7 +1972,7 @@ function viewLeg(n) {
     return '<div class="tl' + (noPills ? ' nopill' : '') + '">' + (noPills ? '' : show ? '<span class="pill">' + esc(lab) + '</span>' : '<span></span>') +
       '<div class="t"><b>' + esc(p[1]) + '</b>' +
       (p[2] ? '<span>' + esc(p[2]) + '</span>' : '') +
-      (p[3] ? '<a class="go" ' + ext(mapsUrl(p[3], "dir")) + '>Portami lì ↗</a>' : '') + '</div></div>';
+      (p[3] ? '<a class="go" ' + ext(mapsUrl(p[3], "dir", p[4])) + '>Portami lì ↗</a>' : '') + '</div></div>';
   }).join("");
 
   var prev = LEGS[n - 2], next = LEGS[n];
