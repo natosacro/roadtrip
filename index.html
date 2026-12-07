@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; media-src 'self' https:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0F6B4C">
-<meta name="description" content="Il nostro road trip d'Avvento, 8–13 dicembre 2026: mappa, leg, mercatini e rubrica.">
+<meta name="description" content="Il nostro road trip d'Avvento, 8–13 dicembre 2026: mappa, leg, guida e rubrica.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icona2-192.png">
 <link rel="apple-touch-icon" href="icona2-180.png">
@@ -1079,7 +1079,7 @@ var LEGS = [
       ["Mattina", "Consegna da Vegiboss AG", "Herdernstrasse 71, Zurigo · ≈ 1 h 25 · consegna del congelatore", "Vegiboss AG, Herdernstrasse 71, 8004 Zürich"],
       ["Mattina", "Parcheggio P+Rail Tiefenbrunnen", "Bellerivestrasse 261 · CHF 15 al giorno · app SBB Mobile", "Bellerivestrasse 261, 8008 Zürich"],
       ["Pomeriggio", "NONAM", "Seefeldstrasse 317 · a piedi da Tiefenbrunnen · 13–17 · CHF 17 a testa"],
-      ["Sera", "Mercatini in centro", "S6/S16 Tiefenbrunnen → Stadelhofen · a piedi: Bellevue · Niederdorf · Münsterhof · Werdmühleplatz · stazione centrale"],
+      ["Sera", "Centro di Zurigo", "S6/S16 Tiefenbrunnen → Stadelhofen, poi a piedi"],
       ["Sera", "Ritorno a Tiefenbrunnen", "S6/S16 dalla stazione centrale (≈ 8 min) o a piedi lungo il lago da Bellevue (≈ 40 min)"],
       ["Sera", "Rientro a Berna", "≈ 1 h 25 · uscita 12 Bern-Ostring", "%%BE_Q%%"]
     ], extra: ["nonam", "vegan-zh"] },
@@ -1198,13 +1198,13 @@ var CANTONI = {
   UR: ["Uri", "All'andata il Gottardo e Altdorf; al ritorno Realp, Andermatt e la gola della Schöllenen.", []],
   NW: ["Nidvaldo", "Solo di passaggio sull'A2, all'altezza di Stans.", []],
   LU: ["Lucerna", "Pieno e caffè all'Agrola di Littau, poi l'Entlebuch e la sua biosfera.", [["#rubrica", "Agrola in rubrica"]]],
-  BE: ["Berna", "Il campo base: 3 notti a Berna, sauna al Lorrainebad e tre mercatini.", [["#guida-mercatini", "Mercatini di Berna"], ["#rubrica", "Indirizzi in rubrica"]]],
+  BE: ["Berna", "Il campo base: 3 notti a Berna e sauna al Lorrainebad.", [["#rubrica", "Indirizzi in rubrica"]]],
   SO: ["Soletta", "Solo di passaggio sull'A1, a Oensingen.", []],
   AG: ["Argovia", "Solo di passaggio sull'A1, ad Aarau.", []],
-  ZH: ["Zurigo", "Consegna da Vegiboss, il NONAM, cinque mercatini e cinque posti vegani.", [["#guida-mercatini", "Mercatini di Zurigo"], ["#guida-vegano", "Mangiare vegano"]]],
+  ZH: ["Zurigo", "Consegna da Vegiboss, il NONAM e cinque posti vegani.", [["#guida-vegano", "Mangiare vegano"]]],
   FR: ["Friburgo", "Di passaggio sull'A12.", []],
   VD: ["Vaud", "Vevey e il Lago Lemano; giovedì 10.12 a Etoy.", []],
-  VS: ["Vallese", "Landi a Saxon, 2 notti a Sion, racchette a Evolène, poi il Goms e il Furka.", [["#guida-mercatini", "Mercatino di Sion"], ["#guida-vegano", "Mangiare vegano"], ["#guida-racchette", "Racchette"]]]
+  VS: ["Vallese", "Landi a Saxon, 2 notti a Sion, racchette a Evolène, poi il Goms e il Furka.", [["#guida-vegano", "Mangiare vegano"], ["#guida-racchette", "Racchette"]]]
 };
 var KT_ORDER = ["TI", "UR", "NW", "LU", "BE", "SO", "AG", "ZH", "FR", "VD", "VS"];
 function roadBy(code) { for (var i = 0; i < ROADS.length; i++) if (ROADS[i].code === code) return ROADS[i]; return null; }
