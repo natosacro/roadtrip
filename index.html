@@ -1199,7 +1199,7 @@ var CANTONI = {
   BE: ["Berna", "Il campo base: 3 notti a Berna, sauna al Lorrainebad e tre mercatini.", [["#guida-mercatini", "Mercatini di Berna"], ["#rubrica", "Indirizzi in rubrica"]]],
   SO: ["Soletta", "Solo di passaggio sull'A1, a Oensingen.", []],
   AG: ["Argovia", "Solo di passaggio sull'A1, ad Aarau.", []],
-  ZH: ["Zurigo", "Consegna da Vegiboss, il NONAM, cinque mercatini e quattro posti vegani.", [["#guida-mercatini", "Mercatini di Zurigo"], ["#guida-vegano", "Mangiare vegano"]]],
+  ZH: ["Zurigo", "Consegna da Vegiboss, il NONAM, cinque mercatini e cinque posti vegani.", [["#guida-mercatini", "Mercatini di Zurigo"], ["#guida-vegano", "Mangiare vegano"]]],
   FR: ["Friburgo", "Di passaggio sull'A12.", []],
   VD: ["Vaud", "Vevey e il Lago Lemano; giovedì 10.12 a Etoy.", []],
   VS: ["Vallese", "Landi a Saxon, 2 notti a Sion, racchette a Evolène, poi il Goms e il Furka.", [["#guida-mercatini", "Mercatino di Sion"], ["#guida-vegano", "Mangiare vegano"], ["#guida-racchette", "Racchette"]]]
@@ -1257,9 +1257,10 @@ var MERCATINI = [
 
 var VEGAN = [
   { city: "Zurigo", items: [
+    ["Hikari", "Weststrasse 70 · giapponese vegano", "Hikari, Weststrasse 70, 8003 Zürich"],
+    ["Phở Na Vegi", "Quellenstrasse 49 · tutto vegano", "Pho Na Vegi, Quellenstrasse 49, 8005 Zürich"],
     ["Hiltl", "Sihlstrasse 28 · 90 % vegano", "Hiltl, Sihlstrasse 28, 8001 Zürich"],
     ["Vegitat", "Langstrasse 192 · tutto vegano", "Vegitat, Langstrasse 192, 8005 Zürich"],
-    ["Phở Na Vegi", "Quellenstrasse 49 · tutto vegano", "Pho Na Vegi, Quellenstrasse 49, 8005 Zürich"],
     ["Marktküche", "Feldstrasse 98 · cena vegana", "Marktküche, Feldstrasse 98, 8004 Zürich"] ] },
   { city: "Sion VS", items: [
     ["Maharadja Chez Chander", "Av. de Lausanne 52 · tutto vegano", "Maharadja Chez Chander, Avenue de Lausanne 52, 1950 Sion", "+41 79 474 40 80"],
@@ -1931,7 +1932,7 @@ function extraBlock(key) {
     '<dl><dt>DOVE</dt><dd>Seefeldstrasse 317</dd><dt>FERMATA</dt><dd>Tiefenbrunnen</dd><dt>MEZZI</dt><dd>tram 11 e 15 · S6 e S16</dd>' +
     '<dt>ORARI</dt><dd>mar–sab 13–17 · dom 10–17</dd><dt>PREZZI</dt><dd>CHF 17 a persona</dd></dl>' +
     '<a class="go" ' + ext(mapsUrl("NONAM, Seefeldstrasse 317, 8008 Zürich", "dir")) + '>Portami lì ↗</a></article>';
-  if (key === "vegan-zh" || key === "vegan-vs") return '<a class="linkcard" href="#guida-vegano"><span class="poi">' + ICON.posate + '</span><span><b>Mangiare vegano a ' + (key === "vegan-zh" ? "Zurigo" : "Sion") + '</b><span>4 posti</span></span><span class="chev">›</span></a>';
+  if (key === "vegan-zh" || key === "vegan-vs") return '<a class="linkcard" href="#guida-vegano"><span class="poi">' + ICON.posate + '</span><span><b>Mangiare vegano a ' + (key === "vegan-zh" ? "Zurigo" : "Sion") + '</b><span>' + (key === "vegan-zh" ? 5 : 4) + ' posti</span></span><span class="chev">›</span></a>';
   if (key === "racchette") return '<a class="linkcard" href="#guida-racchette"><span class="poi">' + ICON.racchetta + '</span><span><b>Escursioni in racchette</b><span>4 sentieri in Val d\'Hérens</span></span><span class="chev">›</span></a>';
   if (key === "motel") return '<div class="motel" aria-label="%%VS_NOME%%"><div class="motel-v" aria-hidden="true"><span>M</span><span>O</span><span>T</span><span>E</span><span>L</span></div>' +
     '<div class="motel-s"><div class="motel-board"><b>%%VS_NOME%%</b><ul><li>NATURA</li><li>CENTRO A 10 MIN</li><li>POSTEGGIO GRATIS</li><li>BUS A DUE PASSI</li></ul>' +
@@ -2023,7 +2024,7 @@ function viewGuida() {
     ["#rubrica", ICON.rubrica, "Rubrica", ""],
     ["#guida-etzel", ICON.pompa, "Etzelpark", ETZEL.length + " stazioni sul percorso"],
     ["#guida-mercatini", ICON.casetta, "Mercatini di Natale", "Berna, Zurigo e Sion · 9 mercatini"],
-    ["#guida-vegano", ICON.posate, "Mangiare vegano", "Zurigo e Sion · 8 posti"],
+    ["#guida-vegano", ICON.posate, "Mangiare vegano", "Zurigo e Sion · 9 posti"],
     ["#guida-racchette", ICON.racchetta, "Racchette in Val d'Hérens", "4 sentieri da Evolène"],
     ["#guida-budget", ICON.cassa, "Budget stimato", "≈ CHF " + Math.round(budgetTotal()) + " in due"]
   ];
