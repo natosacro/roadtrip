@@ -1,18 +1,18 @@
 {
  "fonte": "etzelparkbenzin.ch",
- "verificato": "2026-12-27T11:55:57Z",
+ "verificato": "2026-12-29T13:46:32Z",
  "stazioni": {
   "ostermundigen": {
    "e95": 1.689,
-   "data": "2026-12-27"
+   "data": "2026-12-29"
   },
   "bellinzona": {
    "e95": 1.699,
-   "data": "2026-12-27"
+   "data": "2026-12-29"
   },
   "dintikon": {
    "e95": 1.689,
-   "data": "2026-12-27"
+   "data": "2026-12-29"
   }
  }
 }
